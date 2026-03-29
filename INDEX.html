@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilan CDI 2025-2026 — Lycée Val de Garonne</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root{
+  --or:#D97706;--or-l:#FEF3C7;--or-d:#92400E;
+  --bl:#1E3A5F;--bl-m:#2563EB;--bl-l:#DBEAFE;--bl-xl:#EFF6FF;
+  --grey:#6B7280;--grey-l:#F3F4F6;--white:#fff;
+  --text:#1F2937;--text-s:#4B5563;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#0f172a;color:var(--text);min-height:100vh}
+
+/* ── HOME SCREEN ── */
+#home{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0f172a 100%);
+  padding:40px 20px;text-align:center;position:relative;overflow:hidden;
+}
+#home::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(214,119,6,.12) 0%,transparent 70%);
+}
+.home-year{font-family:'Playfair Display',serif;font-size:clamp(60px,12vw,120px);font-weight:700;
+  color:transparent;background:linear-gradient(135deg,#fff 30%,var(--or));
+  -webkit-background-clip:text;background-clip:text;line-height:1;position:relative;}
+.home-sub{font-size:clamp(14px,2.5vw,20px);color:rgba(255,255,255,.6);letter-spacing:.12em;
+  text-transform:uppercase;margin:12px 0 6px;font-weight:300;}
+.home-name{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(16px,3vw,24px);
+  color:var(--or);margin-bottom:4px;}
+.home-school{font-size:clamp(12px,2vw,16px);color:rgba(255,255,255,.4);margin-bottom:50px;}
+
+.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:800px;width:100%;position:relative;}
+@media(max-width:600px){.home-grid{grid-template-columns:1fr;max-width:300px;}}
+
+.home-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;padding:32px 20px 24px;cursor:pointer;transition:all .3s ease;
+  position:relative;overflow:hidden;
+}
+.home-card::before{
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;
+  background:linear-gradient(135deg,var(--card-color,.3) 0%,transparent 60%);
+}
+.home-card:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08);}
+.home-card:hover::before{opacity:1;}
+.card-icon{font-size:36px;margin-bottom:12px;display:block;}
+.card-num{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--or);font-weight:600;margin-bottom:6px;}
+.card-title{font-family:'Playfair Display',serif;font-size:17px;color:#fff;line-height:1.3;}
+
+/* ── SECTION SCREEN ── */
+.screen{
+  display:none;min-height:100vh;background:#fff;flex-direction:column;
+  animation:fadeIn .4s ease;
+}
+.screen.active{display:flex;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.screen-header{
+  padding:20px 32px;display:flex;align-items:center;gap:16px;
+  border-bottom:2px solid var(--screen-color,var(--bl-m));
+  background:var(--screen-bg,var(--bl-xl));position:sticky;top:0;z-index:10;
+}
+.back-btn{
+  background:none;border:2px solid var(--screen-color,var(--bl-m));border-radius:8px;
+  padding:6px 14px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;
+  color:var(--screen-color,var(--bl-m));font-weight:600;transition:all .2s;
+}
+.back-btn:hover{background:var(--screen-color,var(--bl-m));color:#fff;}
+.screen-title{font-family:'Playfair Display',serif;font-size:clamp(18px,3vw,28px);
+  color:var(--bl);flex:1;}
+.screen-tag{background:var(--screen-color,var(--bl-m));color:#fff;font-size:11px;
+  text-transform:uppercase;letter-spacing:.12em;padding:4px 12px;border-radius:20px;font-weight:600;}
+
+.screen-body{flex:1;overflow-y:auto;padding:32px;}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:0;border-bottom:2px solid #E5E7EB;margin-bottom:28px;overflow-x:auto;}
+.tab{padding:10px 20px;cursor:pointer;font-size:13px;font-weight:600;color:var(--grey);
+  border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .2s;}
+.tab.active{color:var(--screen-color,var(--bl-m));border-bottom-color:var(--screen-color,var(--bl-m));}
+.tab:hover:not(.active){color:var(--bl);}
+
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* ── CONTENT ELEMENTS ── */
+.section-sub{font-family:'Playfair Display',serif;font-size:20px;color:var(--bl);
+  margin:28px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--bl-l);}
+
+.info-row{display:flex;gap:8px;padding:8px 12px;border-radius:6px;background:var(--grey-l);
+  margin:6px 0;align-items:baseline;}
+.info-label{font-weight:600;font-size:13px;color:var(--bl);min-width:180px;flex-shrink:0;}
+.info-val{font-size:13px;color:var(--text-s);}
+.info-val.empty{color:#C4B5A5;font-style:italic;}
+
+.tag-item{display:flex;gap:10px;padding:7px 12px;align-items:flex-start;}
+.tag-arrow{color:var(--or);font-weight:700;flex-shrink:0;margin-top:1px;}
+.tag-text{font-size:13px;color:var(--text-s);line-height:1.5;}
+
+.img-box{border:2px dashed var(--bl-m);border-radius:10px;padding:20px;
+  text-align:center;color:#9CA3AF;font-size:13px;font-style:italic;
+  background:var(--bl-xl);margin:16px 0;min-height:80px;display:flex;
+  align-items:center;justify-content:center;}
+
+.data-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;}
+.data-table th{background:var(--screen-color,var(--bl-m));color:#fff;padding:10px 12px;
+  text-align:left;font-weight:600;}
+.data-table td{padding:8px 12px;border-bottom:1px solid #E5E7EB;color:var(--text-s);}
+.data-table tr:nth-child(even) td{background:var(--grey-l);}
+.data-table td:first-child{font-weight:500;color:var(--bl);}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:16px 0;}
+.stat-card{background:var(--bl-xl);border:1px solid var(--bl-l);border-radius:12px;
+  padding:20px;text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:32px;color:var(--bl);font-weight:700;}
+.stat-lbl{font-size:12px;color:var(--grey);margin-top:4px;line-height:1.4;}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:16px 0;}
+@media(max-width:600px){.two-col{grid-template-columns:1fr;}}
+.col-card{background:var(--grey-l);border-radius:10px;padding:16px;}
+.col-card-title{font-weight:700;font-size:14px;color:var(--bl);margin-bottom:10px;
+  padding-bottom:6px;border-bottom:2px solid var(--or);}
+
+.period-badge{display:inline-block;background:var(--or);color:#fff;border-radius:6px;
+  padding:2px 8px;font-size:11px;font-weight:700;margin-right:6px;}
+
+/* ── HORAIRES ── */
+.horaires-table{width:100%;border-collapse:collapse;margin:12px 0;}
+.horaires-table th{background:var(--bl-m);color:#fff;padding:10px;text-align:center;font-size:14px;}
+.horaires-table td{padding:12px;text-align:center;border:1px solid var(--bl-l);font-size:14px;font-weight:600;color:var(--bl);}
+.horaires-table td.closed{color:var(--grey);font-style:italic;font-weight:400;background:var(--grey-l);}
+
+/* ── SCREEN COLORS per section ── */
+#s1{--screen-color:#2563EB;--screen-bg:#EFF6FF;}
+#s2{--screen-color:#059669;--screen-bg:#ECFDF5;}
+#s3{--screen-color:#D97706;--screen-bg:#FFFBEB;}
+
+/* ── TIMELINE ── */
+.timeline{margin:20px 0;}
+.tl-item{display:flex;gap:16px;margin-bottom:16px;}
+.tl-dot{width:12px;height:12px;background:var(--or);border-radius:50%;flex-shrink:0;margin-top:4px;
+  box-shadow:0 0 0 3px var(--or-l);}
+.tl-period{font-size:12px;font-weight:700;color:var(--or);min-width:100px;flex-shrink:0;padding-top:1px;}
+.tl-content{font-size:13px;color:var(--text-s);line-height:1.5;}
+.tl-content strong{color:var(--bl);display:block;font-size:13px;}
+.tl-partner{font-size:11px;color:var(--grey);margin-top:2px;}
+
+.notice{background:#FEF3C7;border-left:4px solid var(--or);padding:12px 16px;border-radius:0 8px 8px 0;
+  font-size:13px;color:var(--or-d);margin:12px 0;}
+
+.highlight-box{background:var(--bl);color:#fff;border-radius:12px;padding:20px 24px;margin:20px 0;}
+.highlight-box .h-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--or);margin-bottom:8px;}
+.highlight-box .h-text{font-size:13px;color:rgba(255,255,255,.8);line-height:1.6;}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div id="home">
+  <p class="home-sub">Lycée Val de Garonne</p>
+  <h1 class="home-year">2025–2026</h1>
+  <p class="home-name">Mona Housty</p>
+  <p class="home-school">Professeure documentaliste — Septembre 2025 › Mars 2026</p>
+
+  <div class="home-grid">
+    <div class="home-card" style="--card-color:rgba(37,99,235,.25)" onclick="show('s1')">
+      <span class="card-icon">📚</span>
+      <div class="card-num">Axe 1</div>
+      <div class="card-title">Séquences pédagogiques</div>
+    </div>
+    <div class="home-card" style="--card-color:rgba(5,150,105,.25)" onclick="show('s2')">
+      <span class="card-icon">🏛️</span>
+      <div class="card-num">Axe 2</div>
+      <div class="card-title">Gestion du CDI</div>
+    </div>
+    <div class="home-card" style="--card-color:rgba(217,119,6,.25)" onclick="show('s3')">
+      <span class="card-icon">🎭</span>
+      <div class="card-num">Axe 3</div>
+      <div class="card-title">Animation &amp; Projets culturels</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ AXE 1 — PÉDAGOGIE ══════════════ -->
+<div id="s1" class="screen">
+  <div class="screen-header">
+    <button class="back-btn" onclick="show('home')">← Retour</button>
+    <h2 class="screen-title">📚 Séquences pédagogiques</h2>
+    <span class="screen-tag">Axe 1</span>
+  </div>
+  <div class="screen-body">
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num">à comp.</div><div class="stat-lbl">Heures de séances<br>(sept.–mars)</div></div>
+      <div class="stat-card"><div class="stat-num">à comp.</div><div class="stat-lbl">Classes touchées</div></div>
+      <div class="stat-card"><div class="stat-num">10+</div><div class="stat-lbl">Disciplines partenaires</div></div>
+      <div class="stat-card"><div class="stat-num">Secondes</div><div class="stat-lbl">Niveau majoritaire</div></div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'t1a')">Découverte CDI</div>
+      <div class="tab" onclick="switchTab(this,'t1b')">Méthodologie</div>
+      <div class="tab" onclick="switchTab(this,'t1c')">EMI</div>
+      <div class="tab" onclick="switchTab(this,'t1d')">EMC / Citoyen</div>
+      <div class="tab" onclick="switchTab(this,'t1e')">Lecture & Culture</div>
+      <div class="tab" onclick="switchTab(this,'t1f')">Orientation</div>
+    </div>
+
+    <div id="t1a" class="tab-content active">
+      <h3 class="section-sub">Découverte du CDI & de l'ENT — Se repérer, s'approprier</h3>
+      <table class="data-table">
+        <thead><tr><th>Séance / Activité</th><th>Classes</th><th>Prof partenaire</th></tr></thead>
+        <tbody>
+          <tr><td>Escape game découverte CDI</td><td>2ndes (multiples classes)</td><td>Gaël, Florent, Céline, Steph.</td></tr>
+          <tr><td>Jeu de piste documentaire</td><td>2MPC, 1 CAP, 2D1, 2D3, 2D6, 2D7…</td><td>Céline, Gaël</td></tr>
+          <tr><td>Présentation portail E-Sidoc</td><td>2ndes toutes classes</td><td></td></tr>
+          <tr><td>Livret CDI + fiche E-Sidoc</td><td>3PM (G1 &amp; G2)</td><td>Steph. Dupeyron</td></tr>
+          <tr><td>Découverte ressources Parcours Avenir / ONISEP</td><td>2ndes G1</td><td>Loïc</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="t1b" class="tab-content">
+      <h3 class="section-sub">Méthodologie documentaire — BFI, problématisation, sources</h3>
+      <table class="data-table">
+        <thead><tr><th>Séance</th><th>Niveau</th><th>Prof partenaire</th></tr></thead>
+        <tbody>
+          <tr><td>BFI — Sujet, problématisation, sources</td><td>1ères (plusieurs groupes)</td><td>Mme Boutchiama, Mme Pelletier</td></tr>
+          <tr><td>BFI — Accompagnement Grand Oral</td><td>Terminales</td><td>À consolider</td></tr>
+          <tr><td>Anthologie poétique — choix d'extraits</td><td>2nde 5 AP</td><td>Prof. lettres</td></tr>
+          <tr><td>Fiabilité, pertinence et citation des sources</td><td>1ères / Terminales</td><td></td></tr>
+          <tr><td>Trouver un sujet dans un domaine de recherche</td><td>1ères / Terminales</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="t1c" class="tab-content">
+      <h3 class="section-sub">Éducation aux médias et à l'information (EMI)</h3>
+      <table class="data-table">
+        <thead><tr><th>Séance</th><th>Niveau</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Kiosque presse — séances EMI autour de la presse</td><td>2ndes, 1ères</td><td></td></tr>
+          <tr><td>Analyse de dessins de presse</td><td>Tous niveaux</td><td>3 expositions thématiques</td></tr>
+          <tr><td>Lobbying médiatique</td><td>Terminales</td><td></td></tr>
+          <tr><td>Veille informationnelle</td><td>1ères</td><td></td></tr>
+          <tr><td>Atelier journal lycéen (lancement)</td><td>Terminales</td><td>En cours de structuration</td></tr>
+          <tr><td>Semaine de la Presse (jan. 2026)</td><td>Plusieurs classes</td><td></td></tr>
+          <tr><td>Jeu 7 familles I.A. / 3 rivières</td><td>Mars 2026</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="t1d" class="tab-content">
+      <h3 class="section-sub">Éducation citoyenne (EMC) & Laïcité</h3>
+      <table class="data-table">
+        <thead><tr><th>Séance</th><th>Niveau / Partenaire</th><th>Période</th></tr></thead>
+        <tbody>
+          <tr><td>Monopoly des inégalités</td><td>Terminales SES — Pauline</td><td>Nov.–déc. 2025</td></tr>
+          <tr><td>Séquence droits et libertés — exposition</td><td>Toutes voies</td><td>Automne 2025</td></tr>
+          <tr><td>Exposition laïcité (EACL)</td><td>Plusieurs classes</td><td>Jan.–fév. 2026</td></tr>
+          <tr><td>Grandes figures défense des droits humains</td><td>3PM</td><td></td></tr>
+          <tr><td>Enquête sur un discours / Discours et méthode</td><td>2ndes 1 &amp; 5</td><td>Mars 2026</td></tr>
+          <tr><td>Atelier philo PAPS — Faute ou responsabilité ?</td><td>PAPS</td><td>Nov. 2025</td></tr>
+          <tr><td>Atelier philo PAPS — La différence fait-elle peur ?</td><td>PAPS</td><td>Déc. 2025</td></tr>
+          <tr><td>Atelier philo PAPS — Faut-il se préparer à mourir ?</td><td>PAPS</td><td>Mars 2026</td></tr>
+          <tr><td>Formation laïcité académique (asynchrone)</td><td>—</td><td>Jan. 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="t1e" class="tab-content">
+      <h3 class="section-sub">Lecture & culture — Lire, dire, argumenter</h3>
+      <table class="data-table">
+        <thead><tr><th>Séance / Atelier</th><th>Classes</th><th>Partenaire</th></tr></thead>
+        <tbody>
+          <tr><td>Atelier lecture expressive + évaluation</td><td>2ndes 3 &amp; 9 (G1/G2)</td><td>Élodie</td></tr>
+          <tr><td>Grande Librairie — anthologie, choix d'extraits</td><td>2nde 5 AP</td><td></td></tr>
+          <tr><td>Rencontre auteur Joël Egloff</td><td>2ndes 1, 5, 9</td><td>Nov. 2025</td></tr>
+          <tr><td>Atelier écriture avec Shaun Tan</td><td>2D4 classe entière</td><td>Oct. 2025</td></tr>
+          <tr><td>Atelier d'écriture 'Nouvelles naturalistes'</td><td>2ndes 1, 5 / 1ères</td><td>Asso. l'Heur d'écrire / Nicolas</td></tr>
+          <tr><td>Atelier d'écriture avec M. Angelico</td><td>2D10, 2D11</td><td>M. Angelico</td></tr>
+          <tr><td>Lecture cursive 'Femmes engagées'</td><td>2ndes 3 &amp; 9</td><td>Élodie</td></tr>
+          <tr><td>Atelier philo-débat</td><td>PAPS</td><td></td></tr>
+          <tr><td>Sieste littéraire</td><td>2ndes</td><td></td></tr>
+          <tr><td>Atelier Franco-Italien — écriture bilingue</td><td>24 secondes</td><td>Mars 2026</td></tr>
+          <tr><td>Atelier à Molette</td><td>À préciser</td><td>Mars 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="t1f" class="tab-content">
+      <h3 class="section-sub">Orientation & Parcours Avenir</h3>
+      <div class="notice">⚠️ Axe encore limité cette année — à développer prioritairement par le/la successeur(e).</div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Découverte ressources orientation (ONISEP, numérique) — 2ndes G1, Loïc</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Ressources 'S'informer sur l'orientation' publiées sur E-Sidoc</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Accompagnement construction projet post-bac Terminales — à renforcer</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Formation laïcité académique EACL en ligne — jan. 2026</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ AXE 2 — GESTION ══════════════ -->
+<div id="s2" class="screen">
+  <div class="screen-header">
+    <button class="back-btn" onclick="show('home')">← Retour</button>
+    <h2 class="screen-title">🏛️ Gestion du CDI</h2>
+    <span class="screen-tag">Axe 2</span>
+  </div>
+  <div class="screen-body">
+
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'t2a')">Horaires & fréquentation</div>
+      <div class="tab" onclick="switchTab(this,'t2b')">Collections</div>
+      <div class="tab" onclick="switchTab(this,'t2c')">Espaces & logistique</div>
+      <div class="tab" onclick="switchTab(this,'t2d')">Outils & communication</div>
+    </div>
+
+    <div id="t2a" class="tab-content active">
+      <h3 class="section-sub">Horaires d'ouverture</h3>
+      <p style="font-size:13px;color:var(--text-s);margin-bottom:12px;"><span class="period-badge">Sept.–Déc. 2025</span> Amplitude : ~30h/semaine sur 4 jours</p>
+      <table class="horaires-table">
+        <thead><tr><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th></tr></thead>
+        <tbody><tr><td>8h–16h45</td><td>8h–15h45</td><td>8h–12h</td><td>8h–16h45</td><td class="closed">FERMÉ</td></tr></tbody>
+      </table>
+
+      <p style="font-size:13px;color:var(--text-s);margin:20px 0 12px;"><span class="period-badge">Jan.–Mars 2026</span> Amplitude : ~35h45/semaine sur 4,5 jours</p>
+      <table class="horaires-table">
+        <thead><tr><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th></tr></thead>
+        <tbody><tr><td>8h–16h45</td><td>8h–15h45</td><td>8h–12h</td><td>8h–16h45</td><td>8h–13h45</td></tr></tbody>
+      </table>
+
+      <h3 class="section-sub">Fréquentation</h3>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-num">~135</div><div class="stat-lbl">Élèves/jour en moyenne</div></div>
+        <div class="stat-card"><div class="stat-num">38%</div><div class="stat-lbl">Secondes (public majoritaire)</div></div>
+        <div class="stat-card"><div class="stat-num">35%</div><div class="stat-lbl">Terminales</div></div>
+        <div class="stat-card"><div class="stat-num">24%</div><div class="stat-lbl">Premières</div></div>
+      </div>
+      <div class="img-box">[ Graphique CDIStat — fréquentation mensuelle sept. 2025 → mars 2026 ]</div>
+      <div class="info-row"><span class="info-label">Pic de fréquentation</span><span class="info-val">Pause méridienne ; mars-avril (projets, révisions)</span></div>
+      <div class="info-row"><span class="info-label">Creux notables</span><span class="info-val">Décembre (fin de trimestre), vacances, stages</span></div>
+      <div class="info-row"><span class="info-label">Total visites (sept.–mars)</span><span class="info-val empty">à compléter depuis CDIStat</span></div>
+    </div>
+
+    <div id="t2b" class="tab-content">
+      <h3 class="section-sub">État du fonds</h3>
+      <table class="data-table">
+        <thead><tr><th>Type de document</th><th>Nb. (réf. 2024-25)</th><th>Évolution 2025-26</th></tr></thead>
+        <tbody>
+          <tr><td>Livres fiction (romans / BD / mangas)</td><td>4 085</td><td>à compléter</td></tr>
+          <tr><td>Livres documentaires (après désherbage)</td><td>4 871</td><td>à compléter</td></tr>
+          <tr><td>Sites internet référencés (E-Sidoc)</td><td>7 137</td><td>à compléter</td></tr>
+          <tr><td>Ouvrages orientation</td><td>776</td><td>à compléter</td></tr>
+          <tr><td>Abonnements périodiques</td><td>48</td><td>à compléter</td></tr>
+          <tr><td>DVD</td><td>370</td><td>à compléter</td></tr>
+          <tr><td>Jeux collaboratifs</td><td>20</td><td>à compléter</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="section-sub">Acquisitions 2025-2026</h3>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Annales / usuels — actualisation et mise en réserve</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Livres documentaires : rayons 001, 200, 300, 900 + fonds SciencesPo / BFI</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Fictions : albums, BD, œuvres d'auteurs invités (Joël Egloff, Shaun Tan — Pass Culture)</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Sélection fictions féminismes (déc. 2025)</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Nouvelles presses : La Croix, Le Figaro, Courrier International, Charlie Hebdo, Le Canard Enchaîné, Épsiloon, Tangente, Time, Guardian Weekly, Newsweek, L'Huma, Vocable, Lo Diari</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Arrêt : Science &amp; Vie Junior, Phosphore, I love English World</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Ressources espagnol (Amérique latine) + BFI espagnol</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Jeux : commandes Jouet Club / Ludic (mars 2026)</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Livres IA / numérique pour enseignants</span></div>
+
+      <h3 class="section-sub">Désherbage</h3>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Poursuite du désherbage massif : kiosque ONISEP, fonds documentaires, archives presse</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Désherbage Arts Magazine, Ancrage + vérification base ancienne ED</span></div>
+      <div class="img-box">[ Graphique désherbage — évolution annuelle (BCDI/CDIStat) ]</div>
+
+      <h3 class="section-sub">Budget</h3>
+      <div class="info-row"><span class="info-label">Budget utilisé</span><span class="info-val empty">à compléter</span></div>
+      <div class="info-row"><span class="info-label">Logiciel BCDI</span><span class="info-val">Identifiants à transmettre séparément (sécurisé)</span></div>
+      <div class="notice">⚠️ Situation budgétaire normalisée depuis T3 2025 après blocage de 2 ans. Rester vigilant(e).</div>
+    </div>
+
+    <div id="t2c" class="tab-content">
+      <h3 class="section-sub">Évolution & réaménagement des espaces</h3>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text"><strong>Déménagement des rayonnages du fonds documentaire</strong> — ouverture de l'espace (libération d'un angle inutilisé)</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Réaménagement et signalétique du kiosque presse (déc. 2025)</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Création d'un fonds Littérature de l'imaginaire et Albums</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Création et valorisation de la ludothèque (jeux collaboratifs)</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Réorganisation du fonds VO + modification du système de classement</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Réorganisation des fonds Comics et romans graphiques</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Ouverture des salles annexes aux élèves (dont ancien bureau PsyEN)</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Archivage des œuvres intégrales de philosophes (domaine public)</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Installation d'archives vives — Le Figaro en salle archives</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Mise en réserve : dictionnaires, encyclopédies Universalis et Hachette</span></div>
+      <div class="img-box">[ Photos avant / après réaménagement ]</div>
+    </div>
+
+    <div id="t2d" class="tab-content">
+      <h3 class="section-sub">Communication et outils numériques</h3>
+      <div class="two-col">
+        <div class="col-card">
+          <div class="col-card-title">Site E-Sidoc</div>
+          <div class="info-row"><span class="info-label">Pages vues</span><span class="info-val empty">à compléter</span></div>
+          <div class="info-row"><span class="info-label">Visites</span><span class="info-val empty">à compléter</span></div>
+          <div class="info-row"><span class="info-label">Recherches</span><span class="info-val empty">à compléter</span></div>
+          <div style="font-size:12px;color:var(--grey);margin-top:8px;">Interconnexion ENT : réservations, commentaires critiques, consultation des prêts activées.</div>
+        </div>
+        <div class="col-card">
+          <div class="col-card-title">Bluesky social</div>
+          <div class="info-row"><span class="info-label">Compte créé</span><span class="info-val">Jan. 2025 (passage de X)</span></div>
+          <div class="info-row"><span class="info-label">Abonnements</span><span class="info-val empty">à compléter</span></div>
+          <div class="info-row"><span class="info-label">Posts</span><span class="info-val empty">à compléter</span></div>
+          <div style="font-size:12px;color:var(--grey);margin-top:8px;">Valorisation des projets CDI. Plateforme sans algorithme toxique ni pub.</div>
+        </div>
+        <div class="col-card">
+          <div class="col-card-title">E-Veille & Pearltrees</div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Bulletin mensuel enseignants (E-Sidoc + Bluesky)</span></div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Pearltrees : ~2.7K perles, ~3.8K vues</span></div>
+        </div>
+        <div class="col-card">
+          <div class="col-card-title">CAFEYN (nouveau — mars 2026)</div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Accès journaux en ligne pour élèves &amp; enseignants</span></div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Communication SPME en cours — à finaliser</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ AXE 3 — ANIMATION ══════════════ -->
+<div id="s3" class="screen">
+  <div class="screen-header">
+    <button class="back-btn" onclick="show('home')">← Retour</button>
+    <h2 class="screen-title">🎭 Animation & Projets culturels</h2>
+    <span class="screen-tag">Axe 3</span>
+  </div>
+  <div class="screen-body">
+
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'t3a')">Chronologie projets</div>
+      <div class="tab" onclick="switchTab(this,'t3b')">Parcours éducatifs</div>
+      <div class="tab" onclick="switchTab(this,'t3c')">Bilan & transmission</div>
+    </div>
+
+    <div id="t3a" class="tab-content active">
+      <h3 class="section-sub">Projets & événements — Septembre 2025 → Mars 2026</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Sept.–oct.</div><div class="tl-content"><strong>Escape game CDI / Jeu de piste documentaire</strong>2ndes multiples — Gaël, Florent, Céline<div class="tl-partner">Accueil de rentrée — découverte du CDI</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Oct. 2025</div><div class="tl-content"><strong>Atelier écriture avec Shaun Tan</strong>2D4 classe entière — auteur invité<div class="tl-partner">Présentation des livres avec extraits choisis</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Oct. 2025</div><div class="tl-content"><strong>Anthologie poétique — Grande Librairie</strong>2nde 5 AP — choix d'extraits &amp; unités textuelles</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Oct. 2025</div><div class="tl-content"><strong>Hommage Samuel Patty &amp; Dominique Bernard</strong>2D1 — projection + discussion</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Nov. 2025</div><div class="tl-content"><strong>Rencontre auteur Joël Egloff</strong>2ndes 1, 5, 9 — dialogue, critiques de livres, présentation aux classes<div class="tl-partner">Préparation en amont : séances de lecture et rédaction de critiques</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Nov. 2025</div><div class="tl-content"><strong>Sortie cinéma — L'Étranger</strong>2ndes 3 &amp; 9</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Nov.–déc.</div><div class="tl-content"><strong>Sélections thématiques CDI</strong>Développement durable (nov.) — Féminismes (déc.)</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Déc. 2025</div><div class="tl-content"><strong>Mini-expo nouvelles SF — vote des élèves</strong>2ndes 3 &amp; 9 — publication site + Bluesky</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Jan. 2026</div><div class="tl-content"><strong>Atelier d'écriture 'Nouvelles naturalistes'</strong>2ndes 1, 5, 9 — Asso. l'Heur d'écrire / Nicolas<div class="tl-partner">Plusieurs séances en janvier-février</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Jan. 2026</div><div class="tl-content"><strong>Semaine de la Presse</strong>Plusieurs classes — organisation des interventions journalistes</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Jan.–fév.</div><div class="tl-content"><strong>Retour lectures cursives 'Femmes engagées'</strong>2ndes 3 &amp; 9 — Élodie</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Fév. 2026</div><div class="tl-content"><strong>Exposition laïcité EMC</strong>Plusieurs classes — création collective &amp; exposition</div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Mars 2026</div><div class="tl-content"><strong>Échange Franco-Italien — 'L'exil en partage'</strong>24 secondes + correspondants italiens<div class="tl-partner">Atelier bilingue, récit à huit voix, exposition</div></div></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-period">Mars 2026</div><div class="tl-content"><strong>CAFEYN — installation presse numérique</strong>Accès journaux en ligne pour toute la communauté scolaire</div></div>
+      </div>
+      <div class="img-box">[ Photos des projets et expositions de l'année ]</div>
+    </div>
+
+    <div id="t3b" class="tab-content">
+      <h3 class="section-sub">Contribution aux parcours éducatifs</h3>
+      <div class="two-col">
+        <div class="col-card">
+          <div class="col-card-title">🎨 PEAC — Éducation Artistique & Culturelle</div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Concours 'Si on lisait à voix haute' (Grande Librairie)</span></div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Concours Poésie</span></div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Atelier Shaun Tan (oct. 2025)</span></div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Rencontre Joël Egloff (nov. 2025)</span></div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Sortie cinéma 'L'Étranger' (nov. 2025)</span></div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Atelier 'Nouvelles naturalistes' (jan.–fév. 2026)</span></div>
+        </div>
+        <div class="col-card">
+          <div class="col-card-title">🗳️ Parcours Citoyen — EMI / EMC</div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Exposition laïcité (jan.–fév. 2026)</span></div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Expo 'Héros et héroïnes des droits et libertés'</span></div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Analyse dessins de presse — 3 thèmes</span></div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Lancement atelier journal lycéen</span></div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Échange Franco-Italien (mars 2026)</span></div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">FIJ — interventions de journalistes</span></div>
+        </div>
+        <div class="col-card">
+          <div class="col-card-title">🧭 Parcours Avenir</div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Séances ONISEP / ressources numériques — Loïc</span></div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Ressources orientation sur E-Sidoc</span></div>
+          <div class="notice">À développer par le/la successeur(e)</div>
+        </div>
+        <div class="col-card">
+          <div class="col-card-title">🌿 Parcours Éducatif de Santé</div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Sélections thématiques : harcèlement, violences faites aux femmes</span></div>
+          <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">SISM — valorisation ressources santé mentale</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="t3c" class="tab-content">
+      <h3 class="section-sub">Bilan synthétique & points de transmission</h3>
+
+      <div class="highlight-box">
+        <div class="h-title">Dernière année — Points forts</div>
+        <div class="h-text" id="pts-forts-text" contenteditable="true" style="outline:none;border-bottom:1px dashed rgba(255,255,255,.3);padding-bottom:8px;min-height:60px;">
+          Cliquez ici pour rédiger le bilan des points forts de l'année…
+        </div>
+      </div>
+
+      <h3 class="section-sub">Points d'attention pour le/la successeur(e)</h3>
+      <div class="notice">⚠️ Budget CDI : situation normalisée depuis T3 2025 après blocage de 2 ans — rester vigilant(e).</div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Désherbage en cours — à poursuivre systématiquement</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Base BCDI : vérification de la base ancienne recommandée</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Partenariats actifs à maintenir : l'Heur d'écrire, associations théâtre, salon Beaupuy</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Atelier journal lycéen : à accompagner dans sa structuration</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">Échange Franco-Italien engagé mars 2026 — suivi à assurer</span></div>
+      <div class="tag-item"><span class="tag-arrow">▸</span><span class="tag-text">CAFEYN installé mars 2026 — communication &amp; formation à finaliser</span></div>
+
+      <h3 class="section-sub">Contacts clés à transmettre</h3>
+      <table class="data-table">
+        <thead><tr><th>Interlocuteur</th><th>Rôle</th></tr></thead>
+        <tbody>
+          <tr><td>Gaël</td><td>Prof. lettres — partenaire séances découverte / jeu de piste</td></tr>
+          <tr><td>Élodie</td><td>Prof. lettres — séances lecture expressive</td></tr>
+          <tr><td>Loïc</td><td>Prof. — partenaire orientation Parcours Avenir</td></tr>
+          <tr><td>Céline</td><td>Prof. — jeu de piste documentaire, REMI</td></tr>
+          <tr><td>Vincent</td><td>Prof. — Grand Oral</td></tr>
+          <tr><td>Pauline</td><td>Prof. SES — Monopoly des inégalités</td></tr>
+          <tr><td>Esteban (CLE)</td><td>Gestion périodiques, Genially, passation numérique</td></tr>
+          <tr><td>Steph. Dupeyron</td><td>Prof. — séances 3PM CDI</td></tr>
+          <tr><td>Asso. l'Heur d'écrire</td><td>Ateliers d'écriture</td></tr>
+          <tr><td>M. Tissier (Libraire)</td><td>Convention partenariat</td></tr>
+          <tr><td>Salon du livre de Beaupuy</td><td>Partenariat culturel annuel</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('#home,.screen').forEach(el=>{
+    el.style.display='none';
+    el.classList.remove('active');
+  });
+  const el=document.getElementById(id);
+  el.style.display='flex';
+  el.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function switchTab(el,contentId){
+  const parent=el.closest('.screen-body')||el.closest('.screen');
+  parent.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  parent.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(contentId).classList.add('active');
+}
+
+// init
+show('home');
+</script>
+</body>
+</html>
